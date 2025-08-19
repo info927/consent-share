@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Consent-Based Mobile Screen Share</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Consent-Based Mobile Screen Share</h1>
+    <div class="card">
+      <label>Mode:</label>
+      <div class="modes">
+        <label><input type="radio" name="mode" value="sharer" checked> I need help (Share my screen)</label>
+        <label><input type="radio" name="mode" value="helper"> I am the helper (View screen)</label>
+      </div>
+      <div class="row">
+        <label for="room">Room Code</label>
+        <input id="room" placeholder="e.g. 482-731" maxlength="7" />
+        <button id="gen">Generate</button>
+      </div>
+      <div class="actions">
+        <button id="start">Start</button>
+        <button id="stop" disabled>Stop</button>
+      </div>
+      <div class="hint">
+        ✅ Works best on Android Chrome. iPhone/iPad require iOS 17+ Safari. Remote control is not supported (screen/audio only).
+      </div>
+    </div>
+    <video id="remote" playsinline autoplay></video>
+    <video id="local" playsinline autoplay muted></video>
+    <div class="card chat">
+      <h2>Chat</h2>
+      <div id="chatLog"></div>
+      <div class="row">
+        <input id="chatInput" placeholder="Type a message" />
+        <button id="sendChat">Send</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.SIGNAL_URL = (location.origin.replace(/^http/, 'ws'));
+  </script>
+  <script src="/client.js"></script>
+</body>
+</html>
